@@ -1,4 +1,4 @@
-# BeLodeRunner (1.3)
+# BeLodeRunner (1.31)
 
 Native Haiku port of **Lode Runner/2** written in C and C++ directly against BeAPI (`libbe`, `libtracker`, `libgame`, `libmedia`, `libtranslation`) with zero Qt or SDL dependencies.
 
@@ -31,7 +31,7 @@ make
 make package
 ```
 
-`make package` builds `BeLodeRunner-1.3.0-1-<arch>.hpkg`. To install it system-wide, copy the `.hpkg` file into `/boot/system/packages/`.
+`make package` builds `BeLodeRunner-1.31-1-<arch>.hpkg`. To install it system-wide, copy the `.hpkg` file into `/boot/system/packages/`.
 
 ## Level Packs
 

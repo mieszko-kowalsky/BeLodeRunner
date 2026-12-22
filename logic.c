@@ -187,7 +187,22 @@ static int compute_enemy_dir_classic(GameState *gs, Entity *e, int idx) {
         x += (cur_path == DIR_LEFT) ? 1 : -1;
     }
 
-    return best_path;
+    if (best_path != DIR_NONE)
+        return best_path;
+
+    /* Na zamkniętej półce (bez drabiny i bez zrzutu) patroluj w stronę gracza zamiast stać */
+    int d1 = (e->last_dir == DIR_LEFT || e->last_dir == DIR_RIGHT)
+             ? e->last_dir
+             : ((px < start_x) ? DIR_LEFT : DIR_RIGHT);
+    int d2 = (d1 == DIR_LEFT) ? DIR_RIGHT : DIR_LEFT;
+    int dirs[2] = {d1, d2};
+    for (int k = 0; k < 2; k++) {
+        int d = dirs[k];
+        int nx = start_x + (d == DIR_LEFT ? -1 : 1);
+        if (can_move(gs, start_x, y, d) && !is_enemy_at(gs, nx, y, idx))
+            return d;
+    }
+    return DIR_NONE;
 }
 
 static int compute_enemy_dir(GameState *gs, Entity *e, int idx) {
