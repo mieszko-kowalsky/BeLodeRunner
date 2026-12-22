@@ -1,0 +1,7 @@
+*.o
+BeLodeRunner
+BeLodeRunner.rsrc
+*.hpkg
+pkg_build/
+*.dat
+options.cfg
