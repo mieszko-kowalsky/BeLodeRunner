@@ -323,7 +323,7 @@ public:
                 BFont bold(be_bold_font);
                 bold.SetSize(13);
                 SetFont(&bold);
-                DrawString("BeLodeRunner version 1.31", BPoint(106, 36));
+                DrawString("BeLodeRunner version 1.32", BPoint(106, 36));
                 SetFont(be_plain_font);
                 DrawString("Original CP/M version (C) 1990", BPoint(106, 62));
                 DrawString("by S.A.Dolenko & A.A.Devyatov", BPoint(106, 80));

@@ -71,7 +71,8 @@ static bool lr20_side_support(GameState *gs, int nx, int y) {
     if (nx < 0 || nx >= MAP_W || y < 0 || y >= MAP_H) return false;
     uint8_t s = gs->map[nx][y];
     uint8_t b = (y + 1 < MAP_H) ? gs->map[nx][y + 1] : TILE_SOLID;
-    return (lr20_solid(gs, nx, y + 1) || b == TILE_LADDER || s == TILE_ROPE);
+    return (lr20_solid(gs, nx, y + 1) || b == TILE_DUG_HOLE ||
+            b == TILE_LADDER || s == TILE_ROPE);
 }
 
 static void lr20_scan_down(GameState *gs, int x, int start_x, int start_y,
@@ -81,7 +82,8 @@ static void lr20_scan_down(GameState *gs, int x, int start_x, int start_y,
     if (just_escaped && y + 1 < MAP_H && gs->map[x][y + 1] == TILE_DUG_HOLE)
         return;
 
-    while (y + 1 < MAP_H && !lr20_solid(gs, x, y + 1)) {
+    while (y + 1 < MAP_H && !lr20_solid(gs, x, y + 1) &&
+           gs->map[x][y] != TILE_DUG_HOLE) {
         if (gs->map[x][y] != TILE_EMPTY && y >= runner_y &&
             ((x > 1 && lr20_side_support(gs, x - 1, y)) ||
              (x < MAP_W - 2 && lr20_side_support(gs, x + 1, y)))) {
@@ -582,11 +584,13 @@ void update_game(GameState *gs, int input_dir) {
 
     for (int i = 0; gs->enemy_count > i; i++) {
         Entity *e = &gs->enemies[i];
-        if (!e->active || e->trap_timer > 0) continue;
+        if (!e->active || e->trap_timer > 8) continue;
         int ex4 = e->x * 4 + (e->dir == DIR_RIGHT ? e->sub_step :
                               (e->dir == DIR_LEFT ? -e->sub_step : 0));
         int ey4 = e->y * 4 + (e->dir == DIR_DOWN ? e->sub_step :
                               (e->dir == DIR_UP ? -e->sub_step : 0));
+        if (e->trap_timer > 0)
+            ey4 = e->y * 4 - (9 - e->trap_timer) / 2;
         if ((e->x == gs->player.x && e->y == gs->player.y) ||
             (abs(px4 - ex4) <= 2 && abs(py4 - ey4) <= 2)) {
             gs->lives--; play_sfx(SFX_DEAD);
