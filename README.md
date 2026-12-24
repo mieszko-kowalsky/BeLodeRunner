@@ -1,4 +1,4 @@
-# BeLodeRunner (1.32)
+# BeLodeRunner (1.33)
 
 Native Haiku port of **Lode Runner/2** written in C and C++ directly against BeAPI (`libbe`, `libtracker`, `libgame`, `libmedia`, `libtranslation`) with zero Qt or SDL dependencies.
 
@@ -10,7 +10,7 @@ Native Haiku port of **Lode Runner/2** written in C and C++ directly against BeA
   - **Classic**: platform-scanning AI modeled after classic Lode Runner behavior.
   - **Modern**: full-grid BFS shortest-path pursuit.
 - Built-in Level Editor (`Game -> Level Editor...`) with tile palette, ladder/rope character combining, custom `.bin` level packs, and `Save & Test Play`.
-- Persistent settings, saves, high scores, and custom packs stored in `/boot/home/config/settings/loderunner2/`.
+- Persistent settings, saves, high scores, and custom packs stored in `/boot/home/config/settings/BeLodeRunner/`.
 - Native vector icon (`BEOS:ICON` / HVIF) embedded via `rc` and `xres`.
 
 ## Controls
@@ -31,12 +31,12 @@ make
 make package
 ```
 
-`make package` builds `BeLodeRunner-1.32-1-<arch>.hpkg`. To install it system-wide, copy the `.hpkg` file into `/boot/system/packages/`.
+`make package` builds `BeLodeRunner-1.33-1-<arch>.hpkg`. To install it system-wide, copy the `.hpkg` file into `/boot/system/packages/`.
 
 ## Level Packs
 
-- Global packs are loaded from `assets/levels/` (installed under `/boot/system/data/loderunner2/assets/levels/`).
-- User packs and overrides live in `/boot/home/config/settings/loderunner2/` and take priority over global files with the same filename.
+- Global packs are loaded from `assets/levels/` (installed under `/boot/system/data/BeLodeRunner/assets/levels/`).
+- User packs and overrides live in `/boot/home/config/settings/BeLodeRunner/` and take priority over global files with the same filename.
 
 ## Credits
 

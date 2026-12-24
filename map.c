@@ -159,11 +159,14 @@ void dig_hole(GameState *gs, int dir) {
 
 const char *get_user_data_dir(void) {
     static char dir[512];
+    static char legacy[512];
     const char *home = getenv("HOME");
-    if (home && home[0] != '\0') {
-        snprintf(dir, sizeof(dir), "%s/config/settings/loderunner2", home);
-    } else {
-        snprintf(dir, sizeof(dir), "/boot/home/config/settings/loderunner2");
+    const char *base = (home && home[0] != '\0') ? home : "/boot/home";
+    snprintf(dir, sizeof(dir), "%s/config/settings/BeLodeRunner", base);
+    snprintf(legacy, sizeof(legacy), "%s/config/settings/loderunner2", base);
+    struct stat st;
+    if (stat(dir, &st) != 0 && stat(legacy, &st) == 0 && S_ISDIR(st.st_mode)) {
+        rename(legacy, dir);
     }
     mkdir(dir, 0755);
     return dir;

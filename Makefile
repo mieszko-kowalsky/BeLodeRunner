@@ -1,11 +1,11 @@
 APP_NAME = BeLodeRunner
 APP_TITLE = BeLodeRunner
-VERSION = 1.32-1
+VERSION = 1.33-1
 ARCH := $(shell uname -m | sed 's/i[3-6]86/x86/')
 
 PREFIX ?= /boot/system
 BINDIR = apps
-DATADIR = data/loderunner2
+DATADIR = data/BeLodeRunner
 DESKBARDIR = data/deskbar/menu/Applications
 RUNTIME_ASSETS_DIR = $(PREFIX)/$(DATADIR)/assets
 
@@ -58,8 +58,8 @@ package: all
 	@echo 'name beloderunner' > $(PKG_STAGE)/.PackageInfo
 	@echo 'version $(VERSION)' >> $(PKG_STAGE)/.PackageInfo
 	@echo 'architecture $(ARCH)' >> $(PKG_STAGE)/.PackageInfo
-	@echo 'summary "BeLodeRunner 1.32 - native Haiku BeAPI port"' >> $(PKG_STAGE)/.PackageInfo
-	@echo 'description "Native Haiku BeAPI port of BeLodeRunner 1.32 with built-in Level Editor and Classic/Modern guard AI."' >> $(PKG_STAGE)/.PackageInfo
+	@echo 'summary "BeLodeRunner 1.33 - native Haiku BeAPI port"' >> $(PKG_STAGE)/.PackageInfo
+	@echo 'description "Native Haiku BeAPI port of BeLodeRunner 1.33 with built-in Level Editor and Classic/Modern guard AI."' >> $(PKG_STAGE)/.PackageInfo
 	@echo 'packager "Mieszko Kowalsky <mieszko.kowalsky@gmail.com>"' >> $(PKG_STAGE)/.PackageInfo
 	@echo 'vendor "Haiku User"' >> $(PKG_STAGE)/.PackageInfo
 	@echo 'licenses {' >> $(PKG_STAGE)/.PackageInfo
